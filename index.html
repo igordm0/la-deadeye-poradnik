@@ -48,7 +48,7 @@ nav a:hover,nav a.on{color:var(--bg);background:var(--volt)}
 </style>
 <nav><div class="wrap scroll">
 <b>LA Deadeye</b>
-<a href="#mechanika">Mechanika</a><a href="#rotacja">Rotacja</a><a href="#gemy">Gemy</a><a href="#ascendancy">Ascendancy</a><a href="#drzewko">Drzewko</a><a href="#leveling">Leveling</a><a href="#itemy">Itemy</a><a href="#loot">Co zbierać</a>
+<a href="#mechanika">Mechanika</a><a href="#rotacja">Rotacja</a><a href="#gemy">Gemy</a><a href="#ascendancy">Ascendancy</a><a href="#drzewko">Drzewko</a><a href="#leveling">Kampania</a><a href="#osiagniecia">Osiągnięcia</a><a href="#itemy">Itemy</a><a href="#loot">Co zbierać</a>
 </div></nav>
 
 <style>
@@ -245,34 +245,65 @@ nav a:hover,nav a.on{color:var(--bg);background:var(--volt)}
 </div></section>
 
 <style>
-.acts{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;margin-top:26px}
+.acts{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin-top:22px}
 .alist{display:flex;flex-direction:column;gap:8px}
 .abtn{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:44px;position:relative;overflow:hidden}
-.abtn b{font-family:Cinzel,serif;display:block}.abtn small{color:var(--mute)}
+.abtn b{font-family:Cinzel,serif;display:block;font-size:18px}.abtn small{color:var(--mute);font-size:14px}
+.abtn .cnt{float:right;color:var(--volt2);font-size:14px}
 .abtn[aria-selected=true]{border-color:var(--volt);background:#10202e}
-.abtn .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--volt);transition:width .4s}
-.apanel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);animation:in .45s}
+.abtn .bar{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--volt),var(--gold));transition:width .4s}
+.apanel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,26px);animation:in .4s}
 @keyframes in{from{opacity:0;transform:translateX(16px)}}
-.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 20px}
-.route span{background:#1a2433;padding:5px 10px;border-radius:8px;font-size:14px}
-.route span.boss{background:#3a1715;color:#ffb3ad}
-.route em{color:var(--volt);font-style:normal}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.cols h3{font-size:17px;color:var(--gold)}
-.todo{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:8px;cursor:pointer}
-.todo label:hover{background:#1a2230}
-.todo input{width:20px;height:20px;accent-color:var(--volt);flex:none;margin-top:3px}
-.todo input:checked+span{color:var(--mute);text-decoration:line-through}
-.tips{margin:0;padding-left:20px}.tips li{margin:6px 0}
-@media(max-width:860px){.acts,.cols{grid-template-columns:minmax(0,1fr)}.alist{flex-direction:row;overflow-x:auto}.abtn{flex:none;min-width:150px}}
+.ahead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.ahead h3{font-size:28px;margin:0}.ahead span{color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.fl{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:15px}
+.fl[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps2{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;counter-reset:n}
+.st{counter-increment:n;display:grid;grid-template-columns:28px 34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:#121821;border:1px solid #1f2836;border-left:4px solid var(--c);cursor:pointer;transition:opacity .3s,background .3s}
+.st:hover{background:#17202c}
+.st input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--c)}
+.st .ty{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.st .ty svg{width:20px;height:20px}
+.st b{display:block;font-size:17px;line-height:1.35}.st small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.st .ach{display:inline-flex;gap:6px;align-items:center;margin-top:6px;background:#2a2108;color:#ffd77a;border:1px solid #5a4824;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:600}
+.st.done{opacity:.45}.st.done b{text-decoration:line-through}
+.st.hide{display:none}
+.st.boss{--c:#ff6b5e}.st.ach-s{--c:#ffcc4d}.st.rew{--c:#46d18a}.st.bld{--c:#5cd0ff}.st.go{--c:#8b97aa}.st.opt{--c:#b48cff}
+.warn{display:inline-block;margin-top:6px;color:#ffb3ad;font-size:14px;font-weight:600}
+@media(max-width:860px){.acts{grid-template-columns:minmax(0,1fr)}.alist{flex-direction:row;overflow-x:auto}.abtn{flex:none;min-width:140px}}
 </style>
 <section id="leveling"><div class="wrap">
-<h2 class="rv">Leveling akt po akcie</h2>
-<p class="lead rv">Każdy akt ma trasę, co zrobić z buildem i checklistę stałych nagród (Spirit, odporności, punkty Weapon Set). Odhaczenia zapisują się w tej przeglądarce. Poziomy są orientacyjne, liczone od poziomu obszaru ostatniego bossa.</p>
+<h2 class="rv">Kampania krok po kroku</h2>
+<p class="lead rv">Każdy akt to lista kroków w kolejności, w jakiej je robisz. Odhaczaj je w trakcie gry, postęp zapisuje się w przeglądarce. Złote znaczki 🏆 oznaczają osiągnięcia Steam, czerwone ramki bossów, zielone stałe nagrody, a niebieskie zmiany w buildzie.</p>
 <div class="acts">
 <div class="alist" role="tablist" id="actList"></div>
 <div id="actPanel"></div>
+</div>
+</div></section>
+
+<style>
+.achs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.big{display:flex;align-items:center;gap:18px;margin-top:18px}
+.ring2{width:96px;height:96px;flex:none}
+.ring2 circle{fill:none;stroke-width:10}
+.big b{font-family:Cinzel,serif;font-size:40px;color:#ffd77a;display:block;line-height:1}
+.alist2{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.alist2 label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.alist2 input{width:20px;height:20px;accent-color:#ffcc4d;margin-top:2px}
+.alist2 b{font-size:16px}.alist2 small{display:block;color:var(--mute);font-size:14px}
+.alist2 em{font-style:normal;font-size:13px;color:var(--volt2);white-space:nowrap}
+.alist2 input:checked~span b{color:#ffd77a}
+@media(max-width:860px){.achs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="osiagniecia"><div class="wrap">
+<h2 class="rv">Osiągnięcia Steam</h2>
+<p class="lead rv">PoE2 1.0 ma 25 osiągnięć. 14 zdobywasz w kampanii, jeśli nie ominiesz kilku bocznych miejsc. Pozostałe 11 wymaga map, trudnych triali albo czasu. Odhaczenia są połączone z listą kroków w kampanii.</p>
+<div class="big"><svg class="ring2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" stroke="#263041"/><circle id="achRing" cx="50" cy="50" r="42" stroke="#ffcc4d" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s"/></svg><div><b id="achNum">0/25</b><span style="color:var(--mute)">zdobytych osiągnięć</span></div></div>
+<div class="achs">
+<div><h3>W kampanii (14)</h3><ul class="alist2" id="achCamp"></ul></div>
+<div><h3>Endgame (11)</h3><ul class="alist2" id="achEnd"></ul>
+<p class="note">Liberator liczy różnych bossów, a nie powtórki. Zabijaj też opcjonalnych bossów w kampanii, bo każdy przybliża Cię do 100.</p></div>
 </div>
 </div></section>
 
@@ -508,37 +539,98 @@ function renderStage(v){ts.querySelectorAll('.te').forEach(e=>e.classList.toggle
 const s=STG[v];$('#stageBox').innerHTML=`<h3>${esc(s[0])}</h3><p style="color:var(--mute)">${esc(s[1])}</p><ul class="nl">${s[2].map(n=>`<li>${pic(n,'<i class="nd"></i>')}${db(n)}</li>`).join('')}</ul>`}
 $('#stageR').oninput=e=>renderStage(+e.target.value);renderStage(0);
 
-/* ---------- acts ---------- */
+/* ---------- achievements + acts ---------- */
+const ACH={
+mad:['The Mad Wolf','Ukończ Akt 1','Akt 1'],far:['The Faridun King','Ukończ Akt 2','Akt 2'],roy:['The Royal Thaumaturge','Ukończ Akt 3','Akt 3'],chi:['Way of the Chieftain','Ukończ Akt 4','Akt 4'],sav:['The Saviour','Ukończ Akt 5','Akt 5'],bst:['The Beast','Ukończ Akt 6','Akt 6'],
+asc:['The Ascendant','Wybierz ascendancy w trialu','Akt 2'],tra:['Transcendance','Druga para punktów ascendancy','Akt 3'],
+nam:['The Nameless Skull','Użyj Gembloom Skull (King in the Mists, Freythorn)','Akt 1'],aby:['Into the Abyss','Odkryj Well of Souls (Lightless Passage)','Akt 2'],azk:['The Azak Skull','Użyj Gemrot Skull (Ignagduk, Azak Bog)','Akt 3'],
+arc:['Archaeologist','Odkryj Lost Temple (quest Ancient Beacons)','Akt 3'],frc:['Forced Entry','Odkryj Deserted Kalguuran Post','Akt 4'],tmp:['The Templar\'s Skull','Użyj Gemcrust Skull (Heart of the Blight)','Akt 5'],
+uni:['Illustrious Collector','Zidentyfikuj 10 unikatów','Endgame'],chs:['Treasure Hunter','Otwórz 50 rzadkich skrzyń','Endgame'],t5:['Adventurer','Ukończ mapę tier 5','Mapy'],t10:['Journeyman','Ukończ mapę tier 10','Mapy'],t15:['Pioneer','Ukończ mapę tier 15','Mapy'],
+up:['Unlimited Potential','Trzecia para punktów ascendancy','Endgame'],cc:['Controlled Chaos','Pokonaj Trialmastera w Trial of Chaos','Endgame'],tof:['Twist of Fate','Pokonaj Zarokha w Trial of the Sekhemas','Endgame'],
+moa:['Master of the Atlas','Pokonaj ostatniego bossa endgame','Endgame'],mil:['Millionaire','Podnieś 1 000 000 golda','Czas'],lib:['Liberator','Pokonaj 100 różnych bossów','Czas']};
+const CAMP=['nam','aby','asc','azk','tra','arc','frc','tmp','mad','far','roy','chi','sav','bst'];
+const ICS={boss:'<path d="M5 19 L19 5 M14 5h5v5 M5 14v5h5" fill="none" stroke="currentColor" stroke-width="2.2"/>',ach:'<path d="M7 4h10v4a5 5 0 0 1-10 0z M7 6H4a3 3 0 0 0 3 4 M17 6h3a3 3 0 0 1-3 4 M12 13v4 M8 20h8" fill="none" stroke="currentColor" stroke-width="2"/>',rew:'<path d="M12 3v18 M3 12h18" stroke="currentColor" stroke-width="2.6"/>',bld:'<path d="M13 2 L5 13h6l-1 9 8-12h-6z" fill="currentColor"/>',go:'<path d="M5 12h12 M13 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/>',opt:'<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>'};
+const CLS={boss:'boss',ach:'ach-s',rew:'rew',bld:'bld',go:'go',opt:'opt'};
 const ACTS=[
-{n:'Akt 1',lv:'poz. 1–15',route:['Riverbank','Clearfell','*Beira','Mud Burrow','*Devourer','Grelwood','*Areagne','Red Vale','*Rust King','Hunting Grounds','Freythorn','Ogham Manor','*Count Geonor'],
-todo:['+10% Cold Res: Beira (Clearfell)','+30 Spirit: King in the Mists (Freythorn) → Herald of Thunder','+2 pkt Weapon Set: Crowbell','+2 pkt Weapon Set: Una\'s Lute','+20 max Life: Candlemass (Ogham Manor)'],
-tips:['Pierwszy gem: Lightning Rod ze skrzyni w obozie przy waypoincie w Clearfell.','Devourer jest opcjonalny, ale daje support → Rapid Attacks I.','Areagne musisz zabić, zawsze wypada support → Elemental Armament I.','Szukaj rękawic i pierścieni z flat dmg do ataków, to największy skok obrażeń w Act 1.','Flaski wymieniaj na 10 poziomie.','Act 2 obniża odporności o 10%, więc podbij je runami i gearem przed wyjściem z Clearfell.']},
-{n:'Akt 2',lv:'poz. 15–31',route:['Vastiri Outskirts','Traitor\'s Passage','Halani Gates','Keth','Valley of the Titans','*Trial of the Sekhemas','Deshar','Spires of Deshar','Dreadnought','*Jamanra'],
-todo:['Ascendancy 1–2: Trial of the Sekhemas (klucz: Balbala\'s Barya) → Point Blank','+2 pkt Weapon Set: Kabala','+2 pkt Weapon Set: Final Letter (Deshar)','Charm Slot: ołtarz w Valley of the Titans (weź Charm Charges)','+10% Lightning Res: Sisters of Garukhan'],
-tips:['Poziom 14: Electrocuting Arrow. Poziom 22: Voltaic Mark na Weapon Set II.','Poziom 16: Recurve Bow z 6 modami. Utrzyma cię do ok. 33.','Frost Bomb wypada w połowie aktu. Daj mu 1 support.','Flaski: 16 i 23 poziom.','Na trudne bossy przełóż Elemental Armament na Rod, a na Lightning Arrow daj Chain I.']},
-{n:'Akt 3',lv:'poz. 31–45',route:['Sandswept Marsh','Jungle Ruins','Chimeral Wetlands','*Trial of Chaos','Jiquani\'s Machinarium','Matlan Waterways','Azak Bog','Drowned City','Apex of Filth','Utzaal','Aggorat','*Doryani'],
-todo:['Ascendancy 3–4: Trial of Chaos (Temple of Chaos) → Endless Munitions','+30 Spirit: Ignagduk (Azak Bog)','+10% Fire Res: Blackjaw','+2 pkt Weapon Set: Mighty Silverfist','+2 pkt Weapon Set: Blood Sacrifice','Venom Draught: Venom Crypts (wybór 1 z 3)'],
-tips:['Item level 33: Dualstring lub Cultist Bow (flat dmg tier 6). Sprawdź ilvl przed craftem.','Od tego aktu wydawaj gold na gamble u kupców.','Flaski: 30 i 40 poziom.','Z drugim pakietem Spirit masz miejsce na kolejny buff.']},
-{n:'Akt 4',lv:'poz. 45–53',route:['Kingsmarch','Isle of Kin','Kedge Bay','Whakapanu Island','Halls of the Dead','Abandoned Prison','Shrike Island','Arastas','The Excavation','*Tavakai'],
-todo:['+5% max Mana: Navali\'s Rest','3 tatuaże: Halls of the Dead (atrybut lub odporność)','Kaom\'s Lesson: Whakapanu','Wybór flaski: Abandoned Prison (30% Life Recovery from Flasks)','+2 pkt Weapon Set: Mist-shrouded Tome','+2 pkt Weapon Set: Trial of the Ancestors'],
-tips:['Item level 46: Artillery Bow (flat dmg tier 5). Ostatni duży upgrade łuku w kampanii.','Tatuaże ustaw pod brakujące odporności albo Strength na gemy.','Flaski: 50 poziom.','Poziom 41: Fork na Lightning Arrow.']},
-{n:'Akt 5',lv:'poz. 53–60',route:['Oriath Harbour','Slums of Theopolis','Cisterns','Plaza of Patrons','Blighted Crypt','Fallen Estates','Cradle of the Nine','Noble Terraces','*Lumerius'],
-todo:['+40 Spirit: Gemcrust Skull (Blighted Crypt)','+5% max Life: Mysterious Vial (Cisterns)','+2 pkt Weapon Set: Thrax','+2 pkt Weapon Set: Armando'],
-tips:['Poziom 53: Tornado Shot.','Z +40 Spirit masz pełne 100, więc wejdzie Wind Dancer.','Hotfix z 12.12 obniżył obrażenia w 2. fazie Lumeriusa.','Flaski: 60 poziom.']},
-{n:'Akt 6',lv:'poz. 60–64',route:['Corrupted Expanse','Sen Asali','Sen Doryaniego','Sen Tavakaia','Oriana\'s Dream','Domain of the Beast','*The Beast'],
-todo:['+2 pkt Weapon Set: Oriana\'s Dream','+2 pkt Weapon Set: Doryani (Ziggurat Refuge, po Beast)'],
-tips:['Corrupted Expanse to hub, a z niego wchodzisz do czterech snów.','Po Beast wracasz do Ziggurat Refuge, czyli miasta na endgame.','Przed mapami: drzewko z sekcji „Pierwsze mapy” i resy pod cap 75%.','Na mapach odpalisz kolejne triale, czyli Gathering Winds i Mirage Deadeye.']}];
-let act=0;
-function actDone(i){const t=ACTS[i].todo;return t.filter((_,j)=>store[i+'-'+j]).length/t.length}
-function renderActs(){$('#actList').innerHTML=ACTS.map((a,i)=>`<button class="abtn" role="tab" aria-selected="${i===act}" data-i="${i}"><b>${esc(a.n)}</b><small>${esc(a.lv)}</small><span class="bar" style="width:${actDone(i)*100}%"></span></button>`).join('');
-const a=ACTS[act];
-$('#actPanel').innerHTML=`<div class="apanel"><h3 style="font-size:26px">${esc(a.n)} <small style="color:var(--mute);font-family:'Source Sans 3';font-size:16px">${esc(a.lv)}</small></h3>
-<div class="route">${a.route.map((r,i)=>(i?'<em>›</em>':'')+(r[0]==='*'?`<span class="boss">${esc(r.slice(1))}</span>`:`<span>${esc(r)}</span>`)).join('')}</div>
-<div class="cols"><div><h3>Checklista nagród</h3><ul class="todo">${a.todo.map((t,j)=>`<li><label><input type="checkbox" data-k="${act}-${j}" ${store[act+'-'+j]?'checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>
-<div><h3>Co robić z buildem</h3><ul class="tips">${a.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></div>`}
-$('#actList').onclick=e=>{const b=e.target.closest('.abtn');if(b){act=+b.dataset.i;renderActs()}};
-$('#actPanel').onchange=e=>{const k=e.target.dataset.k;if(k){store[k]=e.target.checked;save();document.querySelectorAll('.abtn .bar')[act].style.width=actDone(act)*100+'%'}};
-renderActs();
+{n:'Akt 1',lv:'poz. 1–15',s:[
+['go','Riverbank → Clearfell','Pierwszy obóz: Clearfell Encampment.'],
+['rew','Skrzynia w małym obozie przy waypoincie w Clearfell','Zawsze daje gem lvl 1. Weź Lightning Rod.'],
+['boss','Beira (Clearfell)','+10% Cold Resistance.'],
+['opt','Devourer (Mud Burrow)','Opcjonalny. Daje support: weź Rapid Attacks I.'],
+['boss','Areagne (chata w Grelwood)','Musisz zabić. Support → Elemental Armament I.'],
+['boss','Rust King (Red Vale)',''],
+['rew','Crowbell (Hunting Grounds)','+2 punkty Weapon Set.'],
+['ach','Freythorn: aktywuj ołtarze Ritual i wygraj każdą walkę','Pojawi się King in the Mists. Wypada Gembloom Skull. Użyj go PPM w ekwipunku: +30 Spirit.','nam','Samo podniesienie czaszki nie wystarczy, musisz jej użyć.'],
+['bld','Załóż Herald of Thunder','Kosztuje Spirit z czaszki.'],
+['rew','Una\'s Lute','+2 punkty Weapon Set.'],
+['rew','Candlemass (Ogham Manor)','+20 max Life.'],
+['bld','Poziom 10: nowe flaski. Szukaj rękawic i pierścieni z flat dmg do ataków',''],
+['bld','Podbij odporności przed wyjściem','Akt 2 obniża je o 10%.'],
+['boss','Count Geonor (Ogham Manor)','Koniec aktu.','mad']]},
+{n:'Akt 2',lv:'poz. 15–31',s:[
+['bld','Poziom 14: Electrocuting Arrow. Poziom 16: Recurve Bow z 6 modami','Flaski na 16.'],
+['rew','Kabala','+2 punkty Weapon Set.'],
+['ach','Mastodon Badlands: znajdź jaskinię Lightless Passage i przejdź nią do Well of Souls','','aby','Łatwo minąć wejście, sprawdź krawędzie mapy.'],
+['rew','Valley of the Titans: ołtarz','Charm Slot. Wybierz Charm Charges.'],
+['ach','Trial of the Sekhemas (klucz: Balbala\'s Barya)','Ascendancy: Deadeye → Point Blank.','asc'],
+['bld','Poziom 22: Voltaic Mark na Weapon Set II','Flaski na 23. Frost Bomb wypada w połowie aktu.'],
+['rew','Sisters of Garukhan','+10% Lightning Resistance.'],
+['rew','Final Letter (Deshar)','+2 punkty Weapon Set.'],
+['boss','Jamanra (Dreadnought)','Koniec aktu.','far']]},
+{n:'Akt 3',lv:'poz. 31–45',s:[
+['rew','Blackjaw','+10% Fire Resistance.'],
+['rew','Mighty Silverfist','+2 punkty Weapon Set.'],
+['ach','Trial of Chaos (Temple of Chaos, klucz z Chimeral Wetlands)','Ascendancy: Endless Munitions.','tra'],
+['ach','Azak Bog (boczna odnoga Matlan Waterways): Ignagduk','Wypada Gemrot Skull. Użyj PPM: +30 Spirit.','azk','Azak Bog to ślepa uliczka, łatwo ją pominąć.'],
+['ach','Quest Ancient Beacons: zapal Vaal Beacons i dojdź do Lost Temple','Jungle Ruins → Vaal Ruins → Temple Console.','arc'],
+['opt','Venom Crypts','Venom Draught: wybór 1 z 3 efektów.'],
+['bld','Item level 33: Dualstring lub Cultist Bow','Od teraz wydawaj gold na gamble. Flaski na 30 i 40.'],
+['rew','Blood Sacrifice','+2 punkty Weapon Set.'],
+['boss','Doryani (Black Chambers)','Koniec aktu.','roy']]},
+{n:'Akt 4',lv:'poz. 45–53',s:[
+['ach','Zbierz 4 kawałki mapy: Whakapanu Island, Kedge Bay, Isle of Kin, Shrike Island','Potem quest Farrowa The Runeseeker: popłyń do Plunder\'s Point i wejdź do Deserted Kalguuran Post.','frc'],
+['rew','Halls of the Dead: 3 tatuaże','Każdy to atrybut albo odporność. Uzupełnij brakujące resy.'],
+['rew','Whakapanu: Kaom\'s Lesson',''],
+['rew','Navali\'s Rest','+5% max Mana.'],
+['rew','Abandoned Prison','Wybierz 30% Life Recovery from Flasks.'],
+['rew','Mist-shrouded Tome i Trial of the Ancestors','Po +2 punkty Weapon Set.'],
+['bld','Poziom 41: Fork na Lightning Arrow. Item level 46: Artillery Bow','Flaski na 50.'],
+['boss','Tavakai (Heart of the Tribe)','Koniec aktu.','chi']]},
+{n:'Akt 5',lv:'poz. 53–60',s:[
+['rew','Cisterns: Mysterious Vial','+5% max Life.'],
+['rew','Thrax','+2 punkty Weapon Set.'],
+['ach','Blighted Crypt: Heart of the Blight','Wypada Gemcrust Skull. Użyj PPM: +40 Spirit.','tmp','Boczna lokacja, nie pomiń jej.'],
+['bld','Załóż Wind Dancer. Poziom 53: Tornado Shot','Masz już pełne 100 Spirit.'],
+['rew','Armando','+2 punkty Weapon Set.'],
+['bld','Poziom 60: ostatnie flaski w kampanii',''],
+['boss','Lumerius (Square of the Saviour)','Koniec aktu.','sav']]},
+{n:'Akt 6',lv:'poz. 60–64',s:[
+['go','Corrupted Expanse','Hub z wejściami do czterech snów.'],
+['boss','Sny Asali, Doryaniego i Tavakaia','Każdy boss się liczy do Liberatora.'],
+['rew','Oriana\'s Dream','+2 punkty Weapon Set.'],
+['boss','The Beast (Nexus of Nightmare)','Koniec kampanii.','bst'],
+['rew','Doryani w Ziggurat Refuge','+2 punkty Weapon Set. To miasto na endgame.'],
+['bld','Przed mapami','Drzewko z etapu „Pierwsze mapy” i resy pod cap 75%.']]}];
+let act=+(store.act||0),filt='all';
+const key=(i,j)=>'s'+i+'-'+j;
+function isDone(i,j){const st=ACTS[i].s[j];return st[3]?!!store['a-'+st[3]]:!!store[key(i,j)]}
+function setDone(i,j,v){const st=ACTS[i].s[j];if(st[3])store['a-'+st[3]]=v;else store[key(i,j)]=v;save()}
+const actPct=i=>{const n=ACTS[i].s.length;let d=0;for(let j=0;j<n;j++)if(isDone(i,j))d++;return[d,n]};
+function renderActList(){$('#actList').innerHTML=ACTS.map((a,i)=>{const[d,n]=actPct(i);return `<button class="abtn" role="tab" aria-selected="${i===act}" data-i="${i}"><span class="cnt">${d}/${n}</span><b>${esc(a.n)}</b><small>${esc(a.lv)}</small><span class="bar" style="width:${d/n*100}%"></span></button>`}).join('')}
+function renderAct(){const a=ACTS[act];const nA=a.s.filter(x=>x[3]).length;
+$('#actPanel').innerHTML=`<div class="apanel"><div class="ahead"><h3>${esc(a.n)}</h3><span>${esc(a.lv)} · ${a.s.length} kroków · ${nA} 🏆</span></div>
+<div class="legend">${[['all','Wszystko'],['ach','Tylko osiągnięcia'],['rew','Tylko nagrody'],['todo','Do zrobienia']].map(f=>`<button class="fl" aria-pressed="${filt===f[0]}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+<ol class="steps2">${a.s.map((st,j)=>{const t=st[3]?'ach':st[0];const d=isDone(act,j);const hide=filt==='ach'?!st[3]:filt==='rew'?t!=='rew':filt==='todo'?d:false;
+return `<li class="st ${CLS[t]}${d?' done':''}${hide?' hide':''}" data-j="${j}"><input type="checkbox" ${d?'checked':''} aria-label="Zrobione"><span class="ty"><svg viewBox="0 0 24 24">${ICS[t]}</svg></span><div><b>${esc(st[1])}</b>${st[2]?`<small>${esc(st[2])}</small>`:''}${st[3]?`<span class="ach">🏆 ${esc(ACH[st[3]][0])}</span>`:''}${st[4]?`<br><span class="warn">⚠ ${esc(st[4])}</span>`:''}</div></li>`}).join('')}</ol></div>`}
+function renderAch(){const row=k=>`<li><label><input type="checkbox" data-a="${k}" ${store['a-'+k]?'checked':''}><span><b>${esc(ACH[k][0])}</b><small>${esc(ACH[k][1])}</small></span><em>${esc(ACH[k][2])}</em></label></li>`;
+$('#achCamp').innerHTML=CAMP.map(row).join('');$('#achEnd').innerHTML=Object.keys(ACH).filter(k=>!CAMP.includes(k)).map(row).join('');
+const n=Object.keys(ACH).filter(k=>store['a-'+k]).length;$('#achNum').textContent=n+'/25';$('#achRing').style.strokeDashoffset=264-264*n/25}
+function all(){renderActList();renderAct();renderAch()}
+$('#actList').onclick=e=>{const b=e.target.closest('.abtn');if(b){act=+b.dataset.i;store.act=act;save();renderActList();renderAct()}};
+$('#actPanel').onclick=e=>{const f=e.target.closest('.fl');if(f){filt=f.dataset.f;renderAct();return}
+const li=e.target.closest('.st');if(!li)return;const j=+li.dataset.j;const v=e.target.tagName==='INPUT'?e.target.checked:!isDone(act,j);setDone(act,j,v);all()};
+$('#osiagniecia').onchange=e=>{const k=e.target.dataset.a;if(k){store['a-'+k]=e.target.checked;save();all()}};
+all();
 
 /* ---------- items ---------- */
 const BOWS=[['16','Recurve Bow','Poziom 16. Zrób 6 modów (alch, regal, exalt). Wystarczy do ok. 33.'],['33','Dualstring / Cultist','Item level 33: flat dmg tier 6.'],['46','Artillery Bow','Item level 46: flat dmg tier 5. Na mapy celuj w Obliterator lub Warmonger.']];
