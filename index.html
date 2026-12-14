@@ -26,11 +26,11 @@ a.db{color:inherit;text-decoration:underline dotted rgba(92,208,255,.6);text-und
 .pic.has>*:not(img){display:none}.pic.has img{display:block}
 .gico{width:56px;height:56px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#1c3a52,#0e1824);box-shadow:inset 0 0 0 1px #2c5675,0 0 18px rgba(92,208,255,.15)}
 .gico .pic{width:44px;height:44px}.gico svg{width:44px;height:44px}
-.uniq .pic img{width:22px;height:22px;margin-right:6px}.uniq .pic:not(.has){display:none}
+
 .orb .pic{width:34px;height:34px;flex:none}
 .ring .pic{width:60px;height:60px}
-.chip .pic img,.route .pic img,.slot .pic img,.bw .pic img{width:20px;height:20px;margin-right:6px}
-.chip .pic:not(.has),.route .pic:not(.has),.slot .pic:not(.has),.bw .pic:not(.has){display:none}
+.pic.has img{width:100%;height:100%}
+.chip .pic,.slot .pic,.bw .pic,.uniq .pic{width:18px;height:18px;margin-right:6px;flex:none}.chip .pic svg,.slot .pic svg,.bw .pic svg,.uniq .pic svg{width:100%;height:100%}.chip .pic{color:var(--volt)}.uniq .pic{color:#f0c674}.slot .pic,.bw .pic{color:var(--gold);width:22px;height:22px}.slot h3,.bw h3{display:flex;align-items:center;justify-content:inherit}.bw h3{justify-content:center}.chip{display:inline-flex;align-items:center}.uniq span{display:inline-flex;align-items:center}
 .nl{list-style:none;padding:0!important}.nl li{display:flex;align-items:center;gap:8px}
 .nl .pic{width:22px;height:22px;flex:none}.nd{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -451,6 +451,11 @@ ita:'<path d="M5 35 L27 13" stroke="#d9c7a0" stroke-width="2.6"/><path d="M27 13
 ts:'<path d="M20 6 C10 8 8 16 16 18 C24 20 24 26 14 28 C10 29 10 33 16 34" stroke="#9fe6c0" stroke-width="2.6" fill="none"/><path d="M28 8 L34 4 M30 16 L37 14 M28 24 L35 27" stroke="#d9c7a0" stroke-width="2"/><path d="M34 4l-4 0 2 3Z M37 14l-4-2 0 4Z M35 27l-3-3-1 4Z" fill="url(#gv)"/>',
 wd:'<path d="M6 14 h18 a5 5 0 1 0-5-5 M4 22 h26 a5 5 0 1 1-5 5 M8 30 h10" stroke="#bfe9d8" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
 md:'<path d="M14 34 l4-12 -6-6 4-8 h8 l4 8 -6 6 4 12" stroke="#c9a0ff" stroke-width="2" fill="none" opacity=".55" stroke-dasharray="3 2"/><path d="M18 34 l4-12 -6-6 4-8 h6 l4 8 -6 6 4 12" stroke="#e6f8ff" stroke-width="2" fill="none"/><path d="M31 10 Q38 20 31 30" stroke="#d4a94f" stroke-width="2" fill="none"/>'};
+const st='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const SUP=`<svg viewBox="0 0 24 24"><path d="M12 3 L20 12 L12 21 L4 12Z" ${st}/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>`;
+const UNQ=`<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" ${st}/></svg>`;
+const BOW=`<svg viewBox="0 0 24 24"><path d="M6 3 Q20 12 6 21" ${st}/><path d="M6 3 V21 M3 12 H20 M17 9 l3 3 -3 3" ${st}/></svg>`;
+const SLOT={'Łuk':'<path d="M6 3 Q20 12 6 21 M6 3 V21" '+st+'/>','Kołczan':'<path d="M8 8 h8 l-1 13 h-6z M9 8 l-2-5 M12 8 V2 M15 8 l2-5" '+st+'/>','Rękawice':'<path d="M7 21 V11 l-2-3 2-1 2 3 V4 h2 v6 V3 h2 v7 V4 h2 v7 l1-3 2 1 -2 6 v6z" '+st+'/>','Pierścienie':'<circle cx="12" cy="14" r="6" '+st+'/><path d="M10 8 l2-4 2 4" '+st+'/>','Amulet':'<path d="M5 3 Q12 13 19 3" '+st+'/><path d="M12 12 l4 5 -4 5 -4-5z" '+st+'/>','Buty':'<path d="M8 3 h6 v10 l6 4 v4 H6 l-1-4z" '+st+'/>','Hełm':'<path d="M4 16 Q4 4 12 4 Q20 4 20 16 h-5 v-4 h-6 v4z M12 4 v8" '+st+'/>','Zbroja':'<path d="M8 3 l4 3 4-3 4 4 -2 4 v10 H6 V11 L4 7z" '+st+'/>','Pas':'<path d="M2 9 h20 v6 H2z" '+st+'/><rect x="9" y="8" width="6" height="8" rx="1" '+st+'/>'};
 const slug=n=>n.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const pic=(n,svg)=>`<span class="pic">${svg||''}<img src="img/${slug(n)}.png" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`;
 const GEMS={
@@ -459,12 +464,12 @@ const GEMS={
 ['rod','Lightning Rod','Weź jako pierwszy gem z Act 1',['Concentrated Area','Elemental Armament I (drugi)'],'Gem lvl 1 zawsze wypada ze skrzyni w małym obozie przy waypoincie w Clearfell.'],
 ['ea','Electrocuting Arrow','Od poziomu 14',[],'Jeden strzał na bossa. Electrocute go blokuje i odpala Voltaic Mark.'],
 ['vm','Voltaic Mark','Od poziomu 22, Weapon Set II',[],'Duży buff do obrażeń na zelectrocutowanym celu.'],
-['fb','Frost Bomb','Wypada w połowie Act 2 lub na początku Act 3',['1 support'],'Gem Intelligence. Exposure na 8 s. Lvl 3 wystarcza do ok. 25 poziomu wrogów.'],
+['fb','Frost Bomb','Wypada w połowie Act 2 lub na początku Act 3',[],'Gem Intelligence, daj mu 1 support. Exposure na 8 s. Lvl 3 wystarcza do ok. 25 poziomu wrogów.'],
 ['ht','Herald of Thunder','Spirit (pierwsze +30 w Act 1)',[],'Pasywny buff. Kosztuje Spirit, nie manę.'],
 ['ba','Barrage','Opcjonalnie',[],'Burst po postawieniu kilku rodów.'],
 ['ita','Ice-Tipped Arrows','Opcjonalnie',[],'Długi buff przed każdym bossem. Pomiń, jeśli masz za dużo przycisków.']],
 'Endgame':[
-['la','Lightning Arrow','Clear',['Elemental Armament II','Rapid Attacks','Fork (od 41)','Lightning Mastery','Magnified Area II'],'Zestaw przykładowy. Dokładaj supporty, jak zdobędziesz gniazda.'],
+['la','Lightning Arrow','Clear',['Elemental Armament II','Rapid Attacks II','Fork (od 41)','Lightning Mastery','Magnified Area II'],'Zestaw przykładowy. Dokładaj supporty, jak zdobędziesz gniazda.'],
 ['rod','Lightning Rod','Single target',['Magnified Area I (clear) / Concentrated Area (pinnacle)','Multishot I','Prolonged Duration II'],'Po Endless Munitions możesz zamienić Multishot na Lightning Attunement lub Deliberation.'],
 ['ts','Tornado Shot','Od poziomu 53',[],'Na duże paczki i bossów w mapach.'],
 ['ea','Electrocuting Arrow','Otwieracz na bossa',[],'Bez zmian względem kampanii.'],
@@ -474,7 +479,7 @@ const GEMS={
 ['ba','Barrage','Burst',[],'Po rodach, przed spamem Lightning Arrow.']]};
 let gemKey='Kampania';
 function renderGems(){$('#gemTabs').innerHTML=Object.keys(GEMS).map(k=>`<button class="tab" role="tab" aria-selected="${k===gemKey}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
-$('#gemGrid').innerHTML=GEMS[gemKey].map(g=>`<article class="gem rv in"><header><div class="gico">${pic(g[1],`<svg viewBox="0 0 40 40">${G}${ICO[g[0]]}</svg>`)}</div><div><h3>${db(g[1])}</h3><span class="chip s">${esc(g[2])}</span></div></header>${g[3].length?`<div class="chips">${g[3].map(s=>`<span class="chip">${pic(clean(s))}${db(clean(s),s)}</span>`).join('')}</div>`:''}<p>${esc(g[4])}</p></article>`).join('')}
+$('#gemGrid').innerHTML=GEMS[gemKey].map(g=>`<article class="gem rv in"><header><div class="gico">${pic(g[1],`<svg viewBox="0 0 40 40">${G}${ICO[g[0]]}</svg>`)}</div><div><h3>${db(g[1])}</h3><span class="chip s">${esc(g[2])}</span></div></header>${g[3].length?`<div class="chips">${g[3].map(s=>`<span class="chip">${pic(clean(s),SUP)}${db(clean(s),s)}</span>`).join('')}</div>`:''}<p>${esc(g[4])}</p></article>`).join('')}
 $('#gemTabs').onclick=e=>{const b=e.target.closest('.tab');if(b){gemKey=b.dataset.k;renderGems()}};
 renderGems();
 
@@ -528,7 +533,7 @@ function actDone(i){const t=ACTS[i].todo;return t.filter((_,j)=>store[i+'-'+j]).
 function renderActs(){$('#actList').innerHTML=ACTS.map((a,i)=>`<button class="abtn" role="tab" aria-selected="${i===act}" data-i="${i}"><b>${esc(a.n)}</b><small>${esc(a.lv)}</small><span class="bar" style="width:${actDone(i)*100}%"></span></button>`).join('');
 const a=ACTS[act];
 $('#actPanel').innerHTML=`<div class="apanel"><h3 style="font-size:26px">${esc(a.n)} <small style="color:var(--mute);font-family:'Source Sans 3';font-size:16px">${esc(a.lv)}</small></h3>
-<div class="route">${a.route.map((r,i)=>(i?'<em>›</em>':'')+(r[0]==='*'?`<span class="boss">${pic(r.slice(1))}${esc(r.slice(1))}</span>`:`<span>${pic(r)}${esc(r)}</span>`)).join('')}</div>
+<div class="route">${a.route.map((r,i)=>(i?'<em>›</em>':'')+(r[0]==='*'?`<span class="boss">${esc(r.slice(1))}</span>`:`<span>${esc(r)}</span>`)).join('')}</div>
 <div class="cols"><div><h3>Checklista nagród</h3><ul class="todo">${a.todo.map((t,j)=>`<li><label><input type="checkbox" data-k="${act}-${j}" ${store[act+'-'+j]?'checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul></div>
 <div><h3>Co robić z buildem</h3><ul class="tips">${a.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></div>`}
 $('#actList').onclick=e=>{const b=e.target.closest('.abtn');if(b){act=+b.dataset.i;renderActs()}};
@@ -537,10 +542,10 @@ renderActs();
 
 /* ---------- items ---------- */
 const BOWS=[['16','Recurve Bow','Poziom 16. Zrób 6 modów (alch, regal, exalt). Wystarczy do ok. 33.'],['33','Dualstring / Cultist','Item level 33: flat dmg tier 6.'],['46','Artillery Bow','Item level 46: flat dmg tier 5. Na mapy celuj w Obliterator lub Warmonger.']];
-$('#bows').innerHTML=BOWS.map(b=>`<div class="bw"><div class="dot">${b[0]}</div><h3>${pic(b[1].split(' / ')[0])}${esc(b[1])}</h3><p>${esc(b[2])}</p></div>`).join('');
+$('#bows').innerHTML=BOWS.map(b=>`<div class="bw"><div class="dot">${b[0]}</div><h3>${pic(b[1].split(' / ')[0],BOW)}${esc(b[1])}</h3><p>${esc(b[2])}</p></div>`).join('');
 const SLOTS=[['Łuk',['% increased Physical Damage','flat Physical / Elemental','Attack Speed','+poziom Projectile Skills']],['Kołczan',['+poziom Projectile Skills','flat dmg do ataków','Bow Damage','Attack / Projectile Speed']],['Rękawice',['flat Lightning / Cold / Phys do ataków','Attack Speed','Odporności']],['Pierścienie',['flat dmg do ataków','Odporności','Atrybuty pod gemy']],['Amulet',['+poziom Projectile Skills','30+ Spirit (pod Wind Dancer)','Atrybuty','Odporności']],['Buty',['Movement Speed (obowiązkowo)','Życie','Odporności','Deflection']],['Hełm',['Życie','Odporności','Endgame: wysoki Energy Shield (hybryda)']],['Zbroja',['Życie','Odporności','Najwyższy Evasion, na jaki cię stać']],['Pas',['Życie','Odporności','Strength na wymagania gemów']]];
-$('#slots').innerHTML=SLOTS.map(s=>`<div class="slot rv in"><h3>${pic('slot '+s[0])}${esc(s[0])}</h3><ol>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
-$('#uniq').innerHTML=['Wanderlust','Death Rush (od 26)','Goldrim','Foxshade','Painter\'s Servant','Thrillsteel','Surefooted Sigil','Meginord\'s Girdle','Blackheart','Asphyxia\'s Wrath','Yoke of Suffering'].map(u=>`<span>${pic(clean(u))}${db(clean(u),u)}</span>`).join('');
+$('#slots').innerHTML=SLOTS.map(s=>`<div class="slot rv in"><h3>${pic('slot '+s[0],`<svg viewBox="0 0 24 24">${SLOT[s[0]]}</svg>`)}${esc(s[0])}</h3><ol>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
+$('#uniq').innerHTML=['Wanderlust','Death Rush (od 26)','Goldrim','Foxshade','Painter\'s Servant','Thrillsteel','Surefooted Sigil','Meginord\'s Girdle','Blackheart','Asphyxia\'s Wrath','Yoke of Suffering'].map(u=>`<span>${pic(clean(u),UNQ)}${db(clean(u),u)}</span>`).join('');
 const CUR=[['#f2d27a','Exalted Orb','Główna waluta handlu. Dodaje mod do rare'],['#e8e8ff','Divine Orb','Najcenniejsze z codziennych orbów'],['#c9a0ff','Chaos Orb','Podmienia mod na rare'],['#7fd1ff','Regal Orb','Magic → rare (kołczan, łuk)'],['#ffd27f','Orb of Alchemy','Biały → rare od razu'],['#9fe6a0','Transmute / Augment','Pierwsze kroki craftu'],['#ff9a7a','Artificer\'s Orb','Dodaje gniazdo na runę'],['#a6f0ff','Gemcutter\'s Prism','Quality na gemach']];
 $('#cur').innerHTML=CUR.map(c=>`<div class="orb rv in">${pic(c[1].split(' /')[0],`<i style="background:radial-gradient(circle at 35% 30%,#fff 0 12%,${c[0]} 35%,#111 100%)"></i>`)}<div><b>${c[1].includes('/')?esc(c[1]):db(c[1])}</b><small>${esc(c[2])}</small></div></div>`).join('');
 }

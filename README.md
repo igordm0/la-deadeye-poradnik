@@ -2,11 +2,11 @@
 
 Strona: https://igordm0.github.io/la-deadeye-poradnik/
 
-## Grafiki do dodania (156)
+## Grafiki
 
-Wrzuć pliki PNG do folderu `img/` z dokładnie takimi nazwami. Każdy plik pojawi się automatycznie w swoim miejscu na stronie. Dopóki pliku nie ma, strona pokazuje ikonę zastępczą albo samą nazwę.
+Każde miejsce na stronie ma już własną ikonę w stylu strony, więc nic nie wymaga uzupełniania. Lokacje i bossowie w sekcji Leveling są pokazane samym tekstem.
 
-Dodawanie: na GitHubie **Add file → Upload files**, przeciągnij pliki i wpisz `img/` przed nazwą (albo wgraj cały folder `img`).
+Folder `img/` jest opcjonalny. Plik PNG o nazwie z listy poniżej, wrzucony do `img/`, zastąpi na stronie wbudowaną ikonę w tym miejscu. Pozycje odhaczone = plik jest już w `img/` (obecnie: 0).
 
 ### Skill gemy (10)
 
@@ -21,9 +21,8 @@ Dodawanie: na GitHubie **Add file → Upload files**, przeciągnij pliki i wpisz
 - [ ] `img/voltaic-mark.png`
 - [ ] `img/wind-dancer.png`
 
-### Supporty (12)
+### Supporty (11)
 
-- [ ] `img/1-support.png`
 - [ ] `img/concentrated-area.png`
 - [ ] `img/elemental-armament-i.png`
 - [ ] `img/elemental-armament-ii.png`
@@ -34,7 +33,7 @@ Dodawanie: na GitHubie **Add file → Upload files**, przeciągnij pliki i wpisz
 - [ ] `img/multishot-i.png`
 - [ ] `img/prolonged-duration-ii.png`
 - [ ] `img/rapid-attacks-i.png`
-- [ ] `img/rapid-attacks.png`
+- [ ] `img/rapid-attacks-ii.png`
 
 ### Ascendancy (4)
 
@@ -126,70 +125,3 @@ Dodawanie: na GitHubie **Add file → Upload files**, przeciągnij pliki i wpisz
 - [ ] `img/orb-of-alchemy.png`
 - [ ] `img/regal-orb.png`
 - [ ] `img/transmute.png`
-
-### Bossowie (12)
-
-- [ ] `img/areagne.png`
-- [ ] `img/beira.png`
-- [ ] `img/count-geonor.png`
-- [ ] `img/devourer.png`
-- [ ] `img/doryani.png`
-- [ ] `img/jamanra.png`
-- [ ] `img/lumerius.png`
-- [ ] `img/rust-king.png`
-- [ ] `img/tavakai.png`
-- [ ] `img/the-beast.png`
-- [ ] `img/trial-of-chaos.png`
-- [ ] `img/trial-of-the-sekhemas.png`
-
-### Lokacje (49)
-
-- [ ] `img/abandoned-prison.png`
-- [ ] `img/aggorat.png`
-- [ ] `img/apex-of-filth.png`
-- [ ] `img/arastas.png`
-- [ ] `img/azak-bog.png`
-- [ ] `img/blighted-crypt.png`
-- [ ] `img/chimeral-wetlands.png`
-- [ ] `img/cisterns.png`
-- [ ] `img/clearfell.png`
-- [ ] `img/corrupted-expanse.png`
-- [ ] `img/cradle-of-the-nine.png`
-- [ ] `img/deshar.png`
-- [ ] `img/domain-of-the-beast.png`
-- [ ] `img/dreadnought.png`
-- [ ] `img/drowned-city.png`
-- [ ] `img/fallen-estates.png`
-- [ ] `img/freythorn.png`
-- [ ] `img/grelwood.png`
-- [ ] `img/halani-gates.png`
-- [ ] `img/halls-of-the-dead.png`
-- [ ] `img/hunting-grounds.png`
-- [ ] `img/isle-of-kin.png`
-- [ ] `img/jiquanis-machinarium.png`
-- [ ] `img/jungle-ruins.png`
-- [ ] `img/kedge-bay.png`
-- [ ] `img/keth.png`
-- [ ] `img/kingsmarch.png`
-- [ ] `img/matlan-waterways.png`
-- [ ] `img/mud-burrow.png`
-- [ ] `img/noble-terraces.png`
-- [ ] `img/ogham-manor.png`
-- [ ] `img/orianas-dream.png`
-- [ ] `img/oriath-harbour.png`
-- [ ] `img/plaza-of-patrons.png`
-- [ ] `img/red-vale.png`
-- [ ] `img/riverbank.png`
-- [ ] `img/sandswept-marsh.png`
-- [ ] `img/sen-asali.png`
-- [ ] `img/sen-doryaniego.png`
-- [ ] `img/sen-tavakaia.png`
-- [ ] `img/shrike-island.png`
-- [ ] `img/slums-of-theopolis.png`
-- [ ] `img/spires-of-deshar.png`
-- [ ] `img/the-excavation.png`
-- [ ] `img/traitors-passage.png`
-- [ ] `img/utzaal.png`
-- [ ] `img/valley-of-the-titans.png`
-- [ ] `img/vastiri-outskirts.png`
-- [ ] `img/whakapanu-island.png`
